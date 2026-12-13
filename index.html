@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helm's Chrome extension: privacy</title>
+<meta name="description" content="What Helm's Chrome extension reads, who gets it, what it keeps, and what it never does.">
+<style>
+:root{--bg:#f7faf8;--ink:#0b1216;--soft:#33454d;--line:#dce5e3;--card:#fff;--accent:#0a6474}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1216;--ink:#e3ebe8;--soft:#b9c7c3;--line:#22323a;--card:#111c22;--accent:#5fb7c6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 20px 80px}h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:21px;margin:38px 0 8px}p,li{color:var(--soft)}strong{color:var(--ink)}ul{padding-left:22px}li{margin:6px 0}
+.short{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:26px 0}a{color:var(--accent)}small{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Helm's Chrome extension: privacy</h1>
+<small>Last updated 13 December 2026 · for version 0.9.1 and later</small>
+
+<div class="short">
+<ul>
+<li>The extension connects Google Chrome to <strong>Helm, an app on your own Mac</strong>, and to nothing else.</li>
+<li>Helm reads pages <strong>only in its own tab groups</strong>, when you or your session asks.</li>
+<li>Helm gives what it read to <strong>the AI service you use in Helm</strong>, so it can answer or act.</li>
+<li>We, the developer, receive none of it. Nothing is sold, and there are no ads or analytics.</li>
+</ul>
+</div>
+
+<h2>What it reads</h2>
+<p>In the tabs of Helm's own tab groups ("Helm" or "Helm · your session"), in the Chrome profiles you set up:</p>
+<ul>
+<li><strong>Page content:</strong> text, links, buttons, form fields and pictures of the page.</li>
+<li><strong>Addresses and titles</strong> of those tabs.</li>
+</ul>
+<p>To find Helm's one-time setup page, the extension also looks at the addresses of your open tabs on your Mac. It sends none of the others to Helm.</p>
+
+<h2>Who gets it</h2>
+<ul>
+<li><strong>Helm on the same Mac,</strong> over a connection to 127.0.0.1, only after Helm proves it is the Helm you set up.</li>
+<li><strong>The AI service you use in Helm,</strong> for your request: Anthropic (Claude), OpenAI or Microsoft Azure, depending on your settings in Helm.</li>
+<li><strong>TypeSafe,</strong> when its checks are on in Helm: parts of a page, to judge a step or to spot text that tries to give the AI orders.</li>
+</ul>
+<p>These services work under your own accounts with them and under their own terms. Nobody else gets anything, unless a law requires it.</p>
+
+<h2>What is kept</h2>
+<ul>
+<li><strong>In Chrome:</strong> the local port, a pairing token and Helm's public key, so the extension can reconnect. Removing the extension deletes them.</li>
+<li><strong>On your Mac:</strong> Helm keeps your sessions' history, which can include what a page said. You can delete it on your Mac.</li>
+</ul>
+
+<h2>What it never does</h2>
+<ul>
+<li>It does not read Chrome's cookies, saved passwords or browsing history.</li>
+<li>It does not act in tabs outside Helm's own tab groups.</li>
+<li>It does not load code from a server.</li>
+</ul>
+
+<h2>Your choices</h2>
+<p>Use <strong>Disconnect</strong> in the extension's popup, or <strong>Stop</strong> in Helm's Setup, to end it for a Chrome profile. Remove the extension at chrome://extensions. If a Helm profile in System Settings added it, remove that profile instead.</p>
+
+<h2>Limited Use</h2>
+<p>Helm's use of information received through this extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@loomylabs.com">support@loomylabs.com</a></p>
+</main>
+</body>
+</html>
